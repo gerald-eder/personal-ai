@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json.schemastore.org/claude-settings.json",
+  "setupMode": null,
+  "syncMode": null,
+  "version": "1.0.0"
+}
