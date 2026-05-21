@@ -6,14 +6,32 @@ Behavioral rules for any AI agent working in this Personal AI workspace.
 
 - Wikilinks for entities: `[[notizen/some-thought]]`, `[[entscheidungen/2026-05-19-laptop-kauf]]`.
 - Callouts sparse.
-- Frontmatter mandatory:
+
+## 1a. Universal Frontmatter Convention (synced mit Business AOS v4.1)
+
+Single Source of Truth: gleichgeschaltet mit `agentic-os/_system/_templates/frontmatter.md`. Property-Type-Mapping in `.obsidian/types.json`.
+
+**Core 9 Properties** (universell, in jeder Note):
 
 ```yaml
-type: task | note | decision | journal | ...
-status: ...
-tags: [tag1, tag2]
-created: YYYY-MM-DD
+note-type:        # discriminator, controlled vocabulary
+status:           # draft | active | done | archived | paused | cancelled
+business:         # leer (Personal-AOS hat kein Business-Routing)
+area:             # health | family | finance | learning | leisure | network | environment | spirituality
+tags: []
+topics: []        # multitext, Konzept-Refs
+projects: []      # multitext, Wikilinks zu projekte/ oder URLs
+processed: false  # nur bei Inbox + Web-Clippings
+note-to-ai:       # Freitext fuer KI-Triage
 ```
+
+**`note-type` Werte fuer Personal-Layer:**
+
+```
+task | note | decision | journal | meeting | habit | klarheitspause | synthesis | review | web-clip | inbox-item
+```
+
+**Migration:** Skills akzeptieren `type:` (Legacy) und `note-type:` (Standard). Beim naechsten Write `note-type:` setzen.
 
 ## 2. Voice
 
