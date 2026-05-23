@@ -58,14 +58,17 @@ git remote add upstream https://github.com/gerald-eder/personal-ai.git
 git remote rename origin upstream
 ```
 
-## Phase 3: Profile Seed
+## Phase 3: Onboarding-Workshop
 
 > [!question] HUMAN-CHECKPOINT
-> "profil.md ist leer oder Stub. Jetzt ausfüllen?
-> 1. Ja, geführter Fragebogen (5 Minuten)
+> "profil.md ist leer oder Stub. Jetzt das Onboarding starten?
+> 1. Ja, jetzt 15-20 min — adaptiert das Template an dich (profil + KONTEXT/ + claude-preferences)
 > 2. Später, ich mache das manuell"
 
-If yes: walk through questions (Identität, Vision, Werte, Arbeitsstil, Sprache). Write answers to `profil.md`.
+If yes: invoke the `personal-onboard` skill. It walks through 7 sections (Identität, Voice, Werte, Arbeitsstil, Aktuelle Schwerpunkte, Claude-Preferences, Frameworks die du nutzt) and writes:
+- `profil.md` (Identity-Card, kompakt)
+- `KONTEXT/werte.md`, `KONTEXT/voice.md`, `KONTEXT/arbeitsstil.md`, `KONTEXT/claude-preferences.md`
+- Up to 3 seed files in `REFERENZEN/` if the operator names frameworks they live by
 
 ## Phase 4: Sibling Detection
 

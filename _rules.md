@@ -4,7 +4,7 @@ Behavioral rules for any AI agent working in this Personal AI workspace.
 
 ## 1. Obsidian Syntax
 
-- Wikilinks for entities: `[[notizen/some-thought]]`, `[[entscheidungen/2026-05-19-laptop-kauf]]`.
+- Wikilinks for entities: `[[NOTIZEN/some-thought]]`, `[[ENTSCHEIDUNGEN/2026-05-19-laptop-kauf]]`, `[[REFERENZEN/eisenhower-matrix]]`.
 - Callouts sparse.
 
 ## 1a. Universal Frontmatter Convention (synced mit Business AOS v4.1)
@@ -45,22 +45,24 @@ Default DE. Denglish OK. Match user's language.
 
 ## 4. Tasks
 
-Folder-as-status: `aufgaben/offen/` → `in-arbeit/` → `erledigt/` → `abgebrochen/`. Move files; don't edit `status:` frontmatter.
+Folder-as-status: `AUFGABEN/offen/` → `in-arbeit/` → `erledigt/` → `abgebrochen/`. Move files; don't edit `status:` frontmatter.
 
 ## 5. Session-Triggers
 
 | Phrase | Action |
 |---|---|
-| "close session" | Write `tagebuch/{date}.md`, move open tasks forward |
-| "what's open?" | Walk `aufgaben/{offen,in-arbeit}/` |
-| "let's realign" | Re-read `profil.md` |
+| "close session" | Write `TAGEBUCH/{date}.md`, move open tasks forward |
+| "what's open?" | Walk `AUFGABEN/{offen,in-arbeit}/` |
+| "let's realign" | Re-read `profil.md` + `KONTEXT/` |
 
 ## 6. AI Output Routing
 
-- Task from conversation: `aufgaben/offen/{slug}.md`
-- Decision: `entscheidungen/{date}-{slug}.md`
-- Note: `notizen/{slug}.md`
-- Daily AI log: `tagebuch/{date}.md` (append, don't overwrite)
+- Task from conversation: `AUFGABEN/offen/{slug}.md`
+- Decision: `ENTSCHEIDUNGEN/{date}-{slug}.md`
+- Note: `NOTIZEN/{slug}.md`
+- Daily AI log: `TAGEBUCH/{date}.md` (append, don't overwrite)
+- Stable personal context (werte, voice updates): `KONTEXT/{topic}.md`
+- New framework Operator wants to reference repeatedly: `REFERENZEN/{framework}.md`
 
 NEVER write to workspace root.
 

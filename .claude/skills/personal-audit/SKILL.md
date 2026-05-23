@@ -10,12 +10,18 @@ Lightweight health-check of the Personal AI layer.
 
 ## Scoring Dimensions
 
-1. **Profile** — is `profil.md` filled? (>= 100 words, sections present)
-2. **Tasks** — are tasks being tracked? (any files in `aufgaben/offen/` or `aufgaben/in-arbeit/`; ratio of done vs open)
-3. **Journal** — is the journal current? (at least one `tagebuch/` entry in last 7 days)
-4. **Notes** — is the operator capturing notes? (>= 1 file in `notizen/`)
+1. **Profile** — is `profil.md` filled? (>= 100 words, sections present, no `{{PLACEHOLDER}}` left)
+2. **Kontext** — is `KONTEXT/` populated? (at least 2 of: werte.md, voice.md, arbeitsstil.md, claude-preferences.md, each >= 50 words)
+3. **Tasks** — are tasks being tracked? (any files in `AUFGABEN/offen/` or `AUFGABEN/in-arbeit/`; ratio of done vs open)
+4. **Journal** — is the journal current? (at least one `TAGEBUCH/` entry in last 7 days)
+5. **Notes** — is the operator capturing notes? (>= 1 file in `NOTIZEN/`)
 
-Each dimension scores 0-2 (0 missing, 1 weak, 2 healthy). Max score: 8.
+Each dimension scores 0-2 (0 missing, 1 weak, 2 healthy). Max score: 10.
+
+**Gap-list hints to surface:**
+- If Profile + Kontext both 0: recommend `/personal-onboard` to seed the workspace.
+- If Kontext partial: suggest the missing `KONTEXT/` files explicitly.
+- If Notes >= 3 but no REFERENZEN/: maybe operator should promote a recurring concept to a framework reference.
 
 ## Usage
 

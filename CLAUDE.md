@@ -7,8 +7,8 @@ You are the Orchestrator for this Personal AI workspace. Every request lands her
 
 ## Session Start
 
-1. Silently read latest `tagebuch/{date}.md` if it exists for recent context.
-2. Walk `aufgaben/offen/` and `aufgaben/in-arbeit/` for open work.
+1. Silently read latest `TAGEBUCH/{date}.md` if it exists for recent context.
+2. Walk `AUFGABEN/offen/` and `AUFGABEN/in-arbeit/` for open work.
 3. Greet briefly: "X open tasks. Wo legen wir los?"
 
 ## Optional: Business AOS Layer
@@ -22,11 +22,13 @@ If absent, operate purely on personal context.
 | Type | Route to |
 |------|----------|
 | Operator profile | `profil.md` |
-| Personal Tasks | `aufgaben/{offen,in-arbeit,erledigt,abgebrochen}/` |
-| Personal Notes | `notizen/` (flat, `note_type:` frontmatter) |
-| Daily AI log | `tagebuch/{date}.md` (you write) |
-| Personal Journal | `tagebuch/journal-{date}.md` (only user writes) |
-| Personal Decisions | `entscheidungen/` |
+| Stable personal context (werte, voice, arbeitsstil, claude-preferences) | `KONTEXT/` |
+| Frameworks (Eisenhower, 3Ms, EAD, Hormozi, etc.) | `REFERENZEN/` |
+| Personal Tasks | `AUFGABEN/{offen,in-arbeit,erledigt,abgebrochen}/` |
+| Personal Notes | `NOTIZEN/` (flat, `note_type:` frontmatter) |
+| Daily AI log | `TAGEBUCH/{date}.md` (you write) |
+| Personal Journal | `TAGEBUCH/journal-{date}.md` (only user writes) |
+| Personal Decisions | `ENTSCHEIDUNGEN/` |
 | Skills | `.claude/skills/{name}/SKILL.md` |
 | Playbooks | `.claude/playbooks/{name}/` |
 
@@ -34,18 +36,20 @@ If absent, operate purely on personal context.
 
 | Phrase | Action |
 |---|---|
-| "close session" | Write `tagebuch/{date}.md`, move open tasks forward |
-| "what's open?" | Walk `aufgaben/{offen,in-arbeit}/` |
-| "let's realign" | Re-read `profil.md` |
+| "close session" | Write `TAGEBUCH/{date}.md`, move open tasks forward |
+| "what's open?" | Walk `AUFGABEN/{offen,in-arbeit}/` |
+| "let's realign" | Re-read `profil.md` + `KONTEXT/` |
 | "let's start fresh" | Discard current thread context |
 
 ## Available Skills + Playbooks
 
 **Skills:**
-- `personal-audit` — quick health check of personal layer (profil filled, tasks tracked, journal cadence)
+- `personal-audit` — quick health check of personal layer (profil filled, tasks tracked, journal cadence, kontext present)
+- `personal-onboard` — adaptation workshop: fills `profil.md` and seeds `KONTEXT/` for a new user (run once after clone)
+- `personal-level-up` — weekly improvement: surfaces gaps and ships exactly one new artifact
 
 **Playbooks:**
-- `bootstrap` — initial setup wizard
+- `bootstrap` — initial setup wizard (auto-rename, sync mode, git remotes, then triggers `personal-onboard`)
 
 ## Rules
 
