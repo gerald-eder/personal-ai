@@ -1,4 +1,4 @@
-"""Tests for personal-audit skill."""
+"""Tests for second-brain-audit skill."""
 from pathlib import Path
 
 from audit import audit_workspace
@@ -106,4 +106,4 @@ def test_placeholder_in_profile_drops_score(tmp_path):
     result = audit_workspace(tmp_path)
 
     assert result["profile"] == 1
-    assert any("PLACEHOLDER" in g or "/personal-onboard" in g for g in result["gaps"])
+    assert any("PLACEHOLDER" in g or "/second-brain-onboard" in g for g in result["gaps"])

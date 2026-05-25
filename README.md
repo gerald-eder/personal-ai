@@ -7,7 +7,7 @@ Licensed under MIT License — see LICENSE
 
 **Dein privater AI-Layer.** Ein universal Template — Markdown-Ordner-Struktur, die deiner KI ab Tag 1 sagt: wer du bist, wie du sprichst, was du entscheidest, wie du arbeitest.
 
-Klone das Repo, öffne es in deinem AI-Tool, starte `/personal-onboard`. In 15-20 Minuten ist das Template an dich angepasst und deine KI arbeitet wie ein Kollege, der dich schon ein halbes Jahr kennt.
+Klone das Repo, öffne es in deinem AI-Tool, starte `/second-brain-onboard`. In 15-20 Minuten ist das Template an dich angepasst und deine KI arbeitet wie ein Kollege, der dich schon ein halbes Jahr kennt.
 
 Teil des [AgenticOS](https://github.com/gerald-eder/AgenticOS) Stacks von [skalierer.com](https://skalierer.com).
 
@@ -15,10 +15,10 @@ Teil des [AgenticOS](https://github.com/gerald-eder/AgenticOS) Stacks von [skali
 
 ## Was Personal AI ist
 
-Universal Template + Adaptation Skill. Aus dem Karton sind die Files Stubs. Nach `/personal-onboard` werden sie zu deinem persönlichen Kontext.
+Universal Template + Adaptation Skill. Aus dem Karton sind die Files Stubs. Nach `/second-brain-onboard` werden sie zu deinem persönlichen Kontext.
 
 ```
-Universal Template  ─[ /personal-onboard ]─>  Deine adaptierte Instanz
+Universal Template  ─[ /second-brain-onboard ]─>  Deine adaptierte Instanz
 ```
 
 Drinnen liegen 7 Bereiche:
@@ -43,7 +43,7 @@ Die KI nutzt diesen Kontext um in deiner Sprache zu schreiben und deinen Stil zu
 |---|---|
 | **7-Bereiche Universal-Schema** | profil + KONTEXT + REFERENZEN + AUFGABEN + NOTIZEN + ENTSCHEIDUNGEN + TAGEBUCH. Alle UPPERCASE. |
 | **Folder-as-Status für Tasks** | Move-Files-Pattern statt status-Frontmatter |
-| **3 Skills** | `personal-onboard` (Adaptation), `personal-audit` (Health-Check), `personal-level-up` (wöchentliche Verbesserung) |
+| **2 Skills** | `second-brain-onboard` (Adaptation-Workshop), `second-brain-audit` (Health-Check) |
 | **Tool-agnostisch** | `AGENTS.md` lesen Claude, Codex, Cursor, Gemini nativ |
 | **Universal Frontmatter** | 9 Core-Properties synchron mit Business AOS v4.1 |
 
@@ -61,7 +61,7 @@ cd "Personal AI"
 Dann in deinem AI-Tool öffnen und sagen:
 
 ```
-/personal-onboard
+/second-brain-onboard
 ```
 
 Oder: „Lass uns mein Personal AI einrichten." Der Skill führt dich durch 7 Sektionen und schreibt `profil.md` + `KONTEXT/*` für dich.

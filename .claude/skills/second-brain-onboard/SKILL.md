@@ -1,10 +1,10 @@
 ---
-name: personal-onboard
-description: Adaptation workshop for a fresh Personal AI workspace. Walks the operator through 7 sections (Identität, Voice, Werte, Arbeitsstil, Aktuelle Schwerpunkte, Claude-Preferences, Frameworks) and writes profil.md plus KONTEXT/* plus up to 3 REFERENZEN/* seeds. Idempotent — re-run safe. USE WHEN the operator says "set up my Personal AI", "lass uns mein Personal AI einrichten", "personal-onboard", "/personal-onboard", "onboarding starten", "adapt this template", "profile ausfüllen", or just cloned the repo for the first time.
+name: second-brain-onboard
+description: Adaptation workshop for a fresh Second Brain workspace. Walks the operator through 7 sections (Identität, Voice, Werte, Arbeitsstil, Aktuelle Schwerpunkte, Claude-Preferences, Frameworks) and writes profil.md plus KONTEXT/* plus up to 3 REFERENZEN/* seeds. Idempotent. USE WHEN the operator says "set up my Second Brain", "lass uns mein Second Brain einrichten", "second-brain-onboard", "/second-brain-onboard", "onboarding starten", "adapt this template", "profil ausfüllen", or just cloned the repo for the first time.
 type: skill
 ---
 
-# personal-onboard
+# second-brain-onboard
 
 The first thing you run after cloning Personal AI. Turns the universal template into your adapted instance.
 
@@ -99,7 +99,7 @@ Jedes generierte File hat Frontmatter:
 type: context              # oder reference für REFERENZEN/*
 created: 2026-MM-DD
 last-updated: 2026-MM-DD
-source: personal-onboard
+source: second-brain-onboard
 ---
 ```
 
@@ -156,4 +156,4 @@ last-updated: {date}
 Am Ende:
 1. Liste alle erzeugten Files mit One-Liner-Beschreibung
 2. Frage: „Magst du noch was ändern?"
-3. Tipp: „Sag jederzeit `/personal-audit` für einen Health-Check oder `/personal-level-up` wenn du nach einer Woche schauen willst was als nächstes dran ist."
+3. Tipp: „Sag jederzeit `/second-brain-audit` für einen Health-Check."

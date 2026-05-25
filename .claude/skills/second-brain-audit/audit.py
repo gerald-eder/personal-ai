@@ -1,4 +1,4 @@
-"""Personal AI workspace audit. Scores 5 dimensions, returns brief health report."""
+"""Second Brain workspace audit. Scores 5 dimensions, returns brief health report."""
 import json
 import sys
 from datetime import date, datetime, timedelta
@@ -18,11 +18,11 @@ def _has_placeholder(text: str) -> bool:
 def _score_profile(workspace: Path) -> tuple[int, str | None]:
     profil = workspace / "profil.md"
     if not profil.exists() or profil.stat().st_size == 0:
-        return 0, "Profile: profil.md fehlt oder ist leer. Empfehlung: /personal-onboard ausführen."
+        return 0, "Profile: profil.md fehlt oder ist leer. Empfehlung: /second-brain-onboard ausführen."
     text = profil.read_text()
     words = len(text.split())
     if _has_placeholder(text):
-        return 1, "Profile: profil.md hat noch {{PLACEHOLDER}} drin. Empfehlung: /personal-onboard fortsetzen."
+        return 1, "Profile: profil.md hat noch {{PLACEHOLDER}} drin. Empfehlung: /second-brain-onboard fortsetzen."
     if words < PROFILE_HEALTHY_MIN_WORDS:
         return 1, f"Profile: profil.md ist sehr kurz ({words} Wörter). Empfehlung: auf 100+ Wörter erweitern."
     return 2, None
@@ -31,7 +31,7 @@ def _score_profile(workspace: Path) -> tuple[int, str | None]:
 def _score_kontext(workspace: Path) -> tuple[int, str | None]:
     kontext = workspace / "KONTEXT"
     if not kontext.exists():
-        return 0, "Kontext: KONTEXT/ existiert nicht. Empfehlung: /personal-onboard ausführen."
+        return 0, "Kontext: KONTEXT/ existiert nicht. Empfehlung: /second-brain-onboard ausführen."
 
     healthy_count = 0
     missing = []
@@ -45,7 +45,7 @@ def _score_kontext(workspace: Path) -> tuple[int, str | None]:
             healthy_count += 1
 
     if healthy_count == 0:
-        return 0, f"Kontext: keine der empfohlenen Files ist sinnvoll gefüllt ({', '.join(KONTEXT_RECOMMENDED_FILES)}). Empfehlung: /personal-onboard."
+        return 0, f"Kontext: keine der empfohlenen Files ist sinnvoll gefüllt ({', '.join(KONTEXT_RECOMMENDED_FILES)}). Empfehlung: /second-brain-onboard."
     if healthy_count < 2:
         hint = f" Fehlend: {', '.join(missing)}." if missing else ""
         return 1, f"Kontext: nur {healthy_count} von {len(KONTEXT_RECOMMENDED_FILES)} Files gut gefüllt.{hint}"

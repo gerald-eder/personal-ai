@@ -65,7 +65,7 @@ git remote rename origin upstream
 > 1. Ja, jetzt 15-20 min — adaptiert das Template an dich (profil + KONTEXT/ + claude-preferences)
 > 2. Später, ich mache das manuell"
 
-If yes: invoke the `personal-onboard` skill. It walks through 7 sections (Identität, Voice, Werte, Arbeitsstil, Aktuelle Schwerpunkte, Claude-Preferences, Frameworks die du nutzt) and writes:
+If yes: invoke the `second-brain-onboard` skill. It walks through 7 sections (Identität, Voice, Werte, Arbeitsstil, Aktuelle Schwerpunkte, Claude-Preferences, Frameworks die du nutzt) and writes:
 - `profil.md` (Identity-Card, kompakt)
 - `KONTEXT/werte.md`, `KONTEXT/voice.md`, `KONTEXT/arbeitsstil.md`, `KONTEXT/claude-preferences.md`
 - Up to 3 seed files in `REFERENZEN/` if the operator names frameworks they live by

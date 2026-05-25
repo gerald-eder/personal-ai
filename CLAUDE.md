@@ -29,6 +29,7 @@ If absent, operate purely on personal context.
 | Daily AI log | `TAGEBUCH/{date}.md` (you write) |
 | Personal Journal | `TAGEBUCH/journal-{date}.md` (only user writes) |
 | Personal Decisions | `ENTSCHEIDUNGEN/` |
+| Inbox capture (transient, vor Triage) | `INBOX/` (root for quick notes, sub-folders: `_files/`, `voice/`, `meetings/`, `web/`) |
 | Skills | `.claude/skills/{name}/SKILL.md` |
 | Playbooks | `.claude/playbooks/{name}/` |
 
@@ -44,12 +45,11 @@ If absent, operate purely on personal context.
 ## Available Skills + Playbooks
 
 **Skills:**
-- `personal-audit` — quick health check of personal layer (profil filled, tasks tracked, journal cadence, kontext present)
-- `personal-onboard` — adaptation workshop: fills `profil.md` and seeds `KONTEXT/` for a new user (run once after clone)
-- `personal-level-up` — weekly improvement: surfaces gaps and ships exactly one new artifact
+- `second-brain-onboard` — adaptation workshop: fills `profil.md` and seeds `KONTEXT/` for a new user (run once after clone)
+- `second-brain-audit` — quick health check of the workspace (profil filled, kontext present, tasks tracked, journal cadence, notes)
 
 **Playbooks:**
-- `bootstrap` — initial setup wizard (auto-rename, sync mode, git remotes, then triggers `personal-onboard`)
+- `bootstrap` — initial setup wizard (auto-rename, sync mode, git remotes, then triggers `second-brain-onboard`)
 
 ## Rules
 
@@ -60,3 +60,26 @@ Highlights:
 - Wikilinks for entities.
 - NEVER use em dashes.
 - NEVER write to workspace root (except this orchestrator file and the manifests).
+
+## Memory & Persistence
+
+Zwei Layer, klar getrennt:
+
+1. **Workspace state (primary).** Alle Personal-AI-Facts leben im Folder selbst: `profil.md` (Identitaet) + `KONTEXT/` (stable context) + `TAGEBUCH/` (timeline) + `AUFGABEN/` (folder-as-status) + `ENTSCHEIDUNGEN/` (Decision-Records). Das ist die Single Source of Truth.
+2. **Optional global typed memory.** Falls der Operator ein globales Claude-Memory-System pflegt (z.B. `~/.claude/memory/`), wird das automatisch geladen. Hier NICHT duplizieren was dort schon steht.
+
+**Wo speichern, zwei Tests:**
+
+- **Test 1 (Prescriptive):** "always / never / before X do Y"? → in `_rules.md` (oder hier wenn orchestrator-spezifisch).
+- **Test 2 (Fact-that-could-change):** Status, Decision, Detail? → `KONTEXT/{topic}.md` wenn stabil, `TAGEBUCH/{date}.md` wenn timeline-haftig, `ENTSCHEIDUNGEN/{date}-{slug}.md` wenn Decision-Record.
+
+Bei "remember this": sofort an den richtigen Ort schreiben und bestaetigen.
+
+## Karpathy Principles (Coding Work)
+
+Aktiv bei jeder Skill-, Playbook- oder Code-Aenderung. Source: andrej-karpathy-skills/CLAUDE.md.
+
+1. **Think Before Coding.** Assumptions explizit machen. Bei Mehrdeutigkeit praesentieren statt still waehlen. Bei Unklarheit STOP und benennen.
+2. **Simplicity First.** Minimum-Code fuer das Problem. Keine Features auf Vorrat. Keine Abstraktion fuer Single-Use. 200 Zeilen die 50 sein koennten: neu schreiben.
+3. **Surgical Changes.** Nur anfassen was gefragt ist. Kein "Improve" von Nachbarcode. Bestehenden Stil matchen. Pre-existing dead code nur loeschen wenn beauftragt.
+4. **Goal-Driven Execution.** Erfolgskriterium definieren, dann loopen bis verifiziert. "Add validation" → "Schreib Tests fuer invalid inputs, dann make them pass".

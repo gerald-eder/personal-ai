@@ -5,7 +5,7 @@ scope: personal/kontext
 
 ## What's here
 
-Stabile persönliche Wahrheit. Was sich selten ändert: Werte, Voice, Stil, Präferenzen. Wird beim Onboarding via `personal-onboard` Skill befüllt.
+Stabile persönliche Wahrheit. Was sich selten ändert: Werte, Voice, Stil, Präferenzen. Wird beim Onboarding via `second-brain-onboard` Skill befüllt.
 
 ## Empfohlene Files
 

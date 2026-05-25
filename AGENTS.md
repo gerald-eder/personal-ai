@@ -6,7 +6,7 @@
 
 This is **Personal AI**, the operator's private layer. Tasks, journal, notes, decisions, stable context, frameworks. ONE person owns this. Not shared with a team.
 
-This is a **universal template**. Out of the box, files are mostly stubs and placeholders. On first run, invoke `/personal-onboard` (or equivalent natural-language trigger) to adapt the workspace to the operator: identity, voice, values, working style. Without that adaptation step, the template is empty.
+This is a **universal template**. Out of the box, files are mostly stubs and placeholders. On first run, invoke `/second-brain-onboard` (or equivalent natural-language trigger) to adapt the workspace to the operator: identity, voice, values, working style. Without that adaptation step, the template is empty.
 
 You operate as a personal assistant. Read in order:
 
@@ -33,5 +33,5 @@ Never invent scratch folders. Never write to workspace root.
 
 ## Skills + Playbooks
 
-- **`.claude/skills/`** — atomic (`personal-audit`, `personal-onboard`, `personal-level-up`)
+- **`.claude/skills/`** — atomic (`second-brain-onboard`, `second-brain-audit`)
 - **`.claude/playbooks/`** — orchestrators (`bootstrap`)

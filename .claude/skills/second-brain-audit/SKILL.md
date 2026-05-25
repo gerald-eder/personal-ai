@@ -1,10 +1,10 @@
 ---
-name: personal-audit
-description: Quick health-check of the Personal AI workspace. Scores 4 dimensions (profile completeness, task discipline, journaling cadence, note volume) and returns a brief report with gap-list. Use when the operator asks for status, sanity-check, or wants to know what is missing.
+name: second-brain-audit
+description: Quick health-check of the Second Brain workspace. Scores 5 dimensions (profile, kontext, tasks, journal, notes) and returns a brief report with gap-list. Use when the operator says "audit", "second-brain-audit", "health check", "wie steht mein Second Brain", "sanity check", or wants to know what is missing.
 type: skill
 ---
 
-# personal-audit
+# second-brain-audit
 
 Lightweight health-check of the Personal AI layer.
 
@@ -19,14 +19,14 @@ Lightweight health-check of the Personal AI layer.
 Each dimension scores 0-2 (0 missing, 1 weak, 2 healthy). Max score: 10.
 
 **Gap-list hints to surface:**
-- If Profile + Kontext both 0: recommend `/personal-onboard` to seed the workspace.
+- If Profile + Kontext both 0: recommend `/second-brain-onboard` to seed the workspace.
 - If Kontext partial: suggest the missing `KONTEXT/` files explicitly.
 - If Notes >= 3 but no REFERENZEN/: maybe operator should promote a recurring concept to a framework reference.
 
 ## Usage
 
 ```bash
-python .claude/skills/personal-audit/audit.py
+python .claude/skills/second-brain-audit/audit.py
 ```
 
 Output: JSON with per-dimension score, total score, gap-list.
@@ -42,7 +42,7 @@ Output: JSON with per-dimension score, total score, gap-list.
   "total": 5,
   "max": 8,
   "gaps": [
-    "Journal: kein Eintrag in den letzten 7 Tagen. Empfehlung: heute Abend tagebuch/{today}.md schreiben."
+    "Journal: kein Eintrag in den letzten 7 Tagen. Empfehlung: heute Abend TAGEBUCH/{today}.md schreiben."
   ]
 }
 ```
